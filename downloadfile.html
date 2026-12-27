@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171316">
+<title>ویترین مدیریتی | آبفای استان کرمان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#171316;--bg2:#21191e;--panel:#241d21;--panel2:#2b2227;
+ --line:rgba(239,225,214,.12);--line2:rgba(239,225,214,.2);
+ --cream:#f3eae1;--muted:#c0b1aa;--soft:#958780;
+ --wine:#78485b;--wine2:#9a687b;--wine3:#4b2d39;
+ --gold:#c7aa83;--sage:#a1ac9c;--shadow:0 24px 70px rgba(0,0,0,.25)
+}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0}
+body{overflow:hidden;color:var(--cream);font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(ellipse at 82% 0%,rgba(120,72,91,.2),transparent 33%),radial-gradient(ellipse at 4% 100%,rgba(143,157,137,.09),transparent 28%),linear-gradient(135deg,#171316,#21191e 58%,#171719);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit}
+.ambient{position:fixed;pointer-events:none;border-radius:50%;filter:blur(75px);opacity:.14;z-index:0}
+.ambient.one{width:30vw;height:30vw;right:-16vw;top:-18vw;background:#8b4e66;animation:drift 18s ease-in-out infinite alternate}
+.ambient.two{width:22vw;height:22vw;left:-14vw;bottom:-16vw;background:#77836f;animation:drift 21s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(2vw,2vh) scale(1.08);opacity:.2}}
+.stage{position:relative;z-index:1;width:min(100%,1680px);height:100svh;min-height:620px;margin:auto;padding:clamp(18px,2.4vh,28px) clamp(24px,3.8vw,64px) clamp(14px,1.8vh,22px);display:grid;grid-template-rows:38px minmax(0,1.02fr) minmax(0,.82fr) 26px;gap:clamp(11px,1.5vh,16px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;animation:rise .75s both;min-width:0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{height:36px;width:36px;border-radius:12px;border:1px solid rgba(199,170,131,.32);background:linear-gradient(145deg,rgba(120,72,91,.25),rgba(255,255,255,.018));display:grid;place-items:center;color:var(--gold);flex:none}
+.mark svg{width:20px;height:20px}
+.brand-title{font-size:clamp(11px,.88vw,14px);font-weight:750;letter-spacing:-.2px}
+.brand-sub{font-size:clamp(8px,.63vw,10px);color:var(--soft);margin-top:2px}
+.top-right{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:clamp(8px,.67vw,10px)}
+.pill{padding:6px 11px;border:1px solid var(--line);border-radius:100px;background:rgba(255,255,255,.018);white-space:nowrap}
+.pill.featured{color:#dfc5a0;border-color:rgba(199,170,131,.25)}
+.controls{display:flex;gap:7px;flex:none}
+.control{border:1px solid var(--line);background:rgba(27,22,25,.66);color:var(--muted);font-size:10px;padding:6px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.25s}
+.control:hover{color:var(--cream);border-color:var(--line2);transform:translateY(-1px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.68fr);gap:clamp(20px,3.2vw,50px);align-items:stretch;min-height:0}
+.copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:4px 0}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:clamp(9px,.7vw,11px);font-weight:750;animation:rise .8s .06s both}
+.eyebrow:before{content:"";width:25px;height:1px;background:var(--gold);opacity:.8}
+h1{font-size:clamp(34px,3.6vw,54px);line-height:1.35;letter-spacing:-.7px;font-weight:850;margin:12px 0 10px;animation:rise .85s .13s both}
+h1 em{font-style:normal;color:#d4b8c2;position:relative;white-space:nowrap}
+h1 em:after{content:"";position:absolute;right:0;bottom:-5px;width:62%;height:2px;background:var(--wine2);opacity:.8}
+.intro{font-size:clamp(12px,1vw,15px);line-height:2;color:#d5c9c0;max-width:860px;margin:6px 0 0;animation:rise .85s .2s both}
+.intro strong{font-weight:750;color:#e1c49d}
+.insight{margin-top:clamp(13px,1.9vh,20px);padding:11px 15px;display:flex;align-items:flex-start;gap:11px;max-width:870px;border-right:2px solid var(--wine2);background:linear-gradient(90deg,rgba(120,72,91,.035),rgba(120,72,91,.18));animation:rise .85s .27s both}
+.quote{font-family:Georgia,serif;font-size:23px;line-height:1;color:var(--gold);flex:none}
+.insight p{font-size:clamp(10px,.8vw,12px);line-height:1.9;color:#e1d5ca;margin:0}
+.insight b{color:#f3e9df}.insight strong{color:#d8b8c4}
+.hero-card{position:relative;overflow:hidden;align-self:stretch;border:1px solid var(--line2);border-radius:20px;padding:clamp(20px,2.2vw,30px);background:linear-gradient(145deg,rgba(120,72,91,.24),rgba(39,30,35,.91) 64%);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;animation:fade .9s .16s both}
+.hero-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.85}
+.hero-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(199,170,131,.08);border-radius:50%;left:-90px;top:-100px;box-shadow:0 0 0 24px rgba(199,170,131,.018),0 0 0 48px rgba(199,170,131,.012)}
+.card-label{font-size:clamp(9px,.72vw,11px);color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.card-tag{font-size:9px;color:#d8bd99;border:1px solid rgba(199,170,131,.25);border-radius:100px;padding:4px 8px}
+.big-number{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;margin:16px 0 5px;font-size:clamp(64px,7vw,100px);font-weight:850;line-height:1;letter-spacing:-3px;color:var(--cream)}
+.big-number small{font-size:.25em;letter-spacing:0;color:#d5b9c3;font-weight:650}
+.card-title{position:relative;z-index:1;font-size:clamp(12px,.93vw,14px);font-weight:750;color:#eee3da}
+.card-desc{position:relative;z-index:1;font-size:clamp(9px,.7vw,11px);line-height:1.9;color:var(--muted);margin-top:8px;max-width:330px}
+.card-divider{position:relative;z-index:1;height:1px;background:var(--line);margin:17px 0 13px}
+.secondary-metric{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.secondary-metric strong{font-size:clamp(20px,2.2vw,29px);font-weight:800;color:#e2c6a4;white-space:nowrap}
+.secondary-metric span{font-size:clamp(9px,.7vw,11px);line-height:1.65;color:var(--muted);text-align:left}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.86fr);gap:clamp(10px,1.35vw,18px);min-height:0;animation:rise .9s .34s both}
+.panel{border:1px solid var(--line);border-radius:16px;padding:clamp(13px,1.25vw,18px);background:linear-gradient(145deg,rgba(255,255,255,.028),rgba(35,27,31,.74));min-width:0;position:relative;overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:clamp(9px,1.2vh,13px)}
+.panel-title{font-size:clamp(11px,.9vw,14px);font-weight:800;color:#eee3d9}
+.panel-note{font-size:clamp(8px,.6vw,9px);color:var(--soft);border:1px solid var(--line);border-radius:100px;padding:4px 8px;white-space:nowrap}
+.process{height:calc(100% - 28px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.step{padding:5px clamp(9px,1vw,15px);display:flex;flex-direction:column;justify-content:center;min-width:0;border-left:1px solid var(--line);position:relative}
+.step:last-child{border-left:0}
+.step-no{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.4px}
+.step-icon{width:31px;height:31px;border:1px solid rgba(199,170,131,.2);background:rgba(120,72,91,.13);color:#d7b8c4;border-radius:10px;display:grid;place-items:center;margin:8px 0 7px}
+.step-icon svg{width:17px;height:17px}
+.step h3{font-size:clamp(11px,.86vw,13px);font-weight:800;color:#eee2d8;margin:0 0 4px}
+.step p{font-size:clamp(9px,.69vw,10.5px);line-height:1.75;color:var(--muted);margin:0}
+.analysis{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:6px}
+.insight-row{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.insight-row:last-child{border-bottom:0;padding-bottom:0}
+.insight-symbol{width:24px;height:24px;flex:none;border:1px solid rgba(199,170,131,.3);color:var(--gold);border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:800}
+.insight-copy{min-width:0}
+.insight-title{font-size:clamp(10px,.8vw,12px);font-weight:800;color:#eee3da}
+.insight-detail{font-size:clamp(9px,.68vw,10.5px);line-height:1.7;color:var(--muted);margin-top:2px}
+.insight-row.gap .insight-symbol{color:#d7b8c4;border-color:rgba(154,104,123,.4)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:7px;color:var(--soft);font-size:clamp(8px,.62vw,9.5px);min-width:0}
+.footer-left{display:flex;align-items:center;gap:8px;min-width:0}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.footer-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer-right{white-space:nowrap;text-align:left}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+@media(max-height:700px) and (min-width:781px){.stage{padding-top:14px;padding-bottom:12px;grid-template-rows:32px minmax(0,1fr) minmax(0,.82fr) 22px;gap:9px}.hero-card{padding:15px 20px}.big-number{font-size:62px;margin:9px 0 4px}.card-divider{margin:10px 0}.insight{margin-top:9px;padding:8px 12px}.intro{font-size:11px}h1{font-size:clamp(29px,3.3vw,44px);margin:7px 0}.panel{padding:10px 13px}.panel-head{margin-bottom:7px}.step-icon{margin:5px 0}.step p,.insight-detail{font-size:9px}}
+@media(max-width:780px){html,body{height:auto;min-height:100%}body{overflow:auto}.stage{height:auto;min-height:100svh;padding:16px;display:flex;flex-direction:column;gap:13px}.controls{position:fixed;left:8px;top:8px;transform:scale(.88);transform-origin:top left}.topbar{padding-left:0}.top-right .pill:not(.featured){display:none}.hero{display:flex;flex-direction:column-reverse;gap:13px}.hero-card{padding:17px 19px}.big-number{font-size:58px;margin:9px 0 3px}.card-divider{margin:11px 0}.copy{padding:3px 0}h1{font-size:34px;line-height:1.4;margin:9px 0}.intro{font-size:13px}.insight{margin-top:12px}.lower{grid-template-columns:1fr}.panel{padding:14px}.process{height:auto}.step{min-height:150px;padding:8px 10px}.step p{font-size:10px}.insight-detail{font-size:10px}.footer{align-items:flex-start;flex-direction:column;gap:5px}.footer-note{white-space:normal}.footer-right{text-align:right}}
+@media(max-width:430px){.process{grid-template-columns:1fr}.step{min-height:0;padding:11px 7px;border-left:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.step-icon{margin:5px 0}.topbar{align-items:flex-start}.top-right{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{@page{size:landscape;margin:0}html,body{width:100%;height:100%;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.stage{height:100vh;min-height:0;padding:20px 34px;grid-template-rows:34px minmax(0,1.02fr) minmax(0,.82fr) 20px;gap:9px}.controls,.ambient{display:none!important}.hero{grid-template-columns:1.45fr .68fr}}
+</style>
+</head>
+<body>
+<div class="ambient one"></div><div class="ambient two"></div>
+<main class="stage">
+ <header class="topbar">
+  <div class="brand">
+   <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8C9.2 7.1 5.2 11.3 5.2 15.6a6.8 6.8 0 0 0 13.6 0C18.8 11.3 14.8 7.1 12 2.8Z" stroke="currentColor" stroke-width="1.45"/><path d="M8.8 16.3c.7 1.6 1.8 2.4 3.4 2.4" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></div>
+   <div><div class="brand-title">آب و فاضلاب استان کرمان</div><div class="brand-sub">روایت مدیریتی یک اقدام فرهنگ‌ساز</div></div>
+  </div>
+  <div class="top-right"><span class="pill featured">ویژه استان کرمان</span><span class="pill">آموزش و ترویج مدیریت مصرف آب</span></div>
+  <div class="controls"><button class="control" id="replay">بازپخش موشن ↻</button><button class="control" id="print">چاپ / PDF</button><button class="control" id="full">تمام‌صفحه ⛶</button></div>
+ </header>
+ <section class="hero">
+  <div class="copy">
+   <div class="eyebrow">نگاه مدیریتی / عملکرد استان کرمان</div>
+   <h1>آب را از کودکی<br><em>به خانه می‌رسانیم</em></h1>
+   <p class="intro">راه‌اندازی پایگاه‌های میدانی «آموزش و ترویج فرهنگ مدیریت مصرف آب» برای کودکان و خانواده‌ها در محل تجمعات عمومی؛ ابتکاری برای تبدیل آموزش عمومی به گفت‌وگوی روزمره در خانواده.</p>
+   <div class="insight"><span class="quote">“</span><p><b>نقطه تمایز اقدام کرمان:</b> آموزش در فضای واقعی زندگی مردم، با پیوند هم‌زمان <strong>کودک، مادر و رفتار مصرف در خانه</strong>؛ نه محدود به کلاس و محیط آموزشی.</p></div>
+  </div>
+  <aside class="hero-card">
+   <div class="card-label"><span>خروجی شاخص گزارش‌شده</span><span class="card-tag">آموزش میدانی</span></div>
+   <div class="big-number" data-count="850">۰<small>کودک</small></div>
+   <div class="card-title">آموزش‌دیده در برنامه‌های تعاملی و کارگاه‌ها</div>
+   <div class="card-desc">آموزش چرخه آب و صرفه‌جویی از مسیر قصه‌گویی، نقاشی و گفت‌وگوی مستقیم با خانواده‌ها.</div>
+   <div class="card-divider"></div>
+   <div class="secondary-metric"><strong>۲,۵۰۰+</strong><span>بهره‌بردار مستقیم و غیرمستقیم<br>طبق گزارش استان</span></div>
+  </aside>
+ </section>
+ <section class="lower">
+  <div class="panel">
+   <div class="panel-head"><div class="panel-title">مدل اجرای برنامه در کرمان</div><div class="panel-note">از فضای عمومی تا رفتار خانگی</div></div>
+   <div class="process">
+    <article class="step"><div class="step-no">۰۱ / حضور اجتماعی</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11M2.5 20h19M9 20v-6h6v6M8 10h.01M16 10h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>پایگاه‌های «حامیان آب»</h3><p>استقرار ایستگاه در پارک‌ها، بوستان‌ها و محل‌های پرتردد خانواده‌ها.</p></article>
+    <article class="step"><div class="step-no">۰۲ / یادگیری تعاملی</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5ZM4 5.5V19M8 7h8M8 10h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>قصه، نقاشی و بسته آموزشی</h3><p>آموزش چرخه آب، دشواری تأمین و راهکارهای ساده صرفه‌جویی به زبان کودک.</p></article>
+    <article class="step"><div class="step-no">۰۳ / انتقال به خانه</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M9 20v-6h6v6M8 11h.01M16 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>همراه‌سازی مادران</h3><p>گفت‌وگو درباره مصرف خانگی و تبدیل کودک به یادآور رفتار درست در منزل.</p></article>
+   </div>
+  </div>
+  <div class="panel analysis">
+   <div class="panel-head"><div class="panel-title">دستاورد و گام بعدی</div><div class="panel-note">جمع‌بندی تحلیلی</div></div>
+   <div>
+    <div class="insight-row"><div class="insight-symbol">✓</div><div class="insight-copy"><div class="insight-title">نقطه قوت</div><div class="insight-detail">پیوند آموزش کودک با نقش مادران و انتقال پیام صرفه‌جویی به محیط خانواده؛ همراه با مشارکت شهرداری، کانون پرورش فکری و تشکل‌های محیط‌زیستی.</div></div></div>
+    <div class="insight-row"><div class="insight-symbol">↗</div><div class="insight-copy"><div class="insight-title">نشانه اثرگذاری گزارش‌شده</div><div class="insight-detail">والدین از واکنش مثبت کودکان نسبت به بازماندن غیرضروری شیرآب و یادآوری اصلاح رفتار در خانه گفته‌اند؛ این شواهد کیفی‌اند.</div></div></div>
+    <div class="insight-row gap"><div class="insight-symbol">!</div><div class="insight-copy"><div class="insight-title">فرصت بهبود</div><div class="insight-detail">ارزیابی قبل و بعد انجام نشده است؛ پیشنهاد می‌شود پیگیری ۲ تا ۳ ماهه و سنجش رفتار یا مصرف نمونه‌ای خانوارها به برنامه افزوده شود.</div></div></div>
+   </div>
+  </div>
+ </section>
+ <footer class="footer"><div class="footer-left"><span class="dot"></span><span class="footer-note">یادداشت داده: گزارش برای تعداد کودکان هم «حدود ۱۲۰۰ نفر» و هم «۸۵۰ کودک آموزش‌دیده» را ذکر کرده؛ عدد ۸۵۰ به‌عنوان خروجی مشخص آموزش تعاملی نمایش داده شده است.</span></div><div class="footer-right">مبنای تحلیل: ردیف شرکت آب و فاضلاب استان کرمان | تاریخ اقدام: ۸ آبان</div></footer>
+</main>
+<script>
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function animate(){document.querySelectorAll('[data-count]').forEach(el=>{const target=+el.dataset.count,start=performance.now(),duration=1100;function frame(now){const p=Math.min(1,(now-start)/duration),e=1-Math.pow(1-p,3);el.childNodes[0].nodeValue=fa(Math.round(target*e));if(p<1)requestAnimationFrame(frame)}el.childNodes[0].nodeValue=fa(0);requestAnimationFrame(frame)})}
+document.getElementById('replay').addEventListener('click',animate);
+document.getElementById('print').addEventListener('click',()=>window.print());
+document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
+window.addEventListener('load',()=>setTimeout(animate,250));
+</script>
+</body>
+</html>
